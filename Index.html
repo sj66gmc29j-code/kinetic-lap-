@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIC — Smart Football Lab</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --card-2: #1b212b;
+      --text: #f3f6fa;
+      --muted: #9aa6b8;
+      --accent: #00e5a8;
+      --accent-2: #2b8cff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #151b26 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bolt {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #081014;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(0, 229, 168, 0.12);
+      border: 1px solid rgba(0, 229, 168, 0.3);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card-2);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: #071114;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input {
+      flex: 1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #071114;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .drill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      padding: 11px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .drill.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .reset-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="bolt">⚡</div>
+        <div>
+          <h1>KINETIC</h1>
+          <p>Smart Football Lab</p>
+        </div>
+      </div>
+      <div class="badge">NFC VERIFICADO</div>
+    </div>
+
+    <div class="card">
+      <div class="meta-row">
+        <div class="meta-pill">Jugador: <strong>Toshio</strong></div>
+        <div class="meta-pill">Serie: <strong>#KN-001</strong></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-metric="freekicks">Tiros Libres</button>
+        <button class="tab" data-metric="juggles">Dominadas</button>
+        <button class="tab" data-metric="power">Potencia (km/h)</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span>Último registro</span>
+          <strong id="latestVal">0</strong>
+        </div>
+        <div class="stat">
+          <span>Mejor marca</span>
+          <strong id="bestVal">0</strong>
+        </div>
+      </div>
+
+      <canvas id="perfChart" height="190"></canvas>
+
+      <div class="form-row">
+        <input id="scoreInput" type="number" min="0" step="1" placeholder="Registrar sesión de hoy..." />
+        <button class="primary" id="addBtn">Guardar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Retos del día</div>
+      <div id="drillsList"></div>
+      <button class="reset-btn" id="resetBtn">Reiniciar datos locales</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kinetic_nfc_data_v1";
+    const defaultData = {
+      freekicks: [4, 6, 5, 8, 7, 9],
+      juggles: [35, 48, 60, 55, 74, 82],
+      power: [78, 81, 80, 85, 88, 91],
+      drills: [
+        { id: 1, text: "10 tiros libres con rosca al ángulo", done: false },
+        { id: 2, text: "3 min de dominadas alternando empeine", done: true },
+        { id: 3, text: "5 pases largos rasos de precisión", done: false }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
+    let activeMetric = "freekicks";
+
+    const ctx = document.getElementById("perfChart").getContext("2d");
+    const chart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: [],
+        datasets: [{
+          label: "Rendimiento",
+          data: [],
+          borderColor: "#00e5a8",
+          backgroundColor: "rgba(0, 229, 168, 0.16)",
+          borderWidth: 3,
+          tension: 0.35,
+          fill: true,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#9aa6b8" }, grid: { color: "rgba(255,255,255,0.05)" } },
+          y: { ticks: { color: "#9aa6b8" }, grid: { color: "rgba(255,255,255,0.05)" } }
+        }
+      }
+    });
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function render() {
+      const series = state[activeMetric];
+      const latest = series[series.length - 1] ?? 0;
+      const best = series.length ? Math.max(...series) : 0;
+
+      document.getElementById("latestVal").textContent = latest;
+      document.getElementById("bestVal").textContent = best;
+
+      chart.data.labels = series.map((_, i) => `S${i + 1}`);
+      chart.data.datasets[0].data = series;
+      chart.update();
+
+      const drillsEl = document.getElementById("drillsList");
+      drillsEl.innerHTML = "";
+      state.drills.forEach((d) => {
+        const div = document.createElement("div");
+        div.className = `drill ${d.done ? "done" : ""}`;
+        div.innerHTML = `<span>${d.text}</span><span>${d.done ? "✓" : "○"}</span>`;
+        div.onclick = () => {
+          d.done = !d.done;
+          save();
+          render();
+        };
+        drillsEl.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMetric = btn.dataset.metric;
+        render();
+      };
+    });
+
+    document.getElementById("addBtn").onclick = () => {
+      const input = document.getElementById("scoreInput");
+      const val = Number(input.value);
+      if (Number.isNaN(val) || input.value === "") return;
+      state[activeMetric].push(val);
+      input.value = "";
+      save();
+      render();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      state = structuredClone(defaultData);
+      save();
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
